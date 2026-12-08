@@ -15,8 +15,8 @@ android {
         applicationId = "app.rt521.schedule"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "2.2.1"
+        versionCode = 6
+        versionName = "2.2.2"
         resourceConfigurations += listOf("ru", "en")
 
         val scheduleUrl = providers.gradleProperty("RT521_SCHEDULE_URL")

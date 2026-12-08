@@ -257,6 +257,15 @@
       const time = change.time;
       const subject = change.subject || '';
       if (kind === 'cancel') {
+        if (change.remove) {
+          for (let i = list.length - 1; i >= 0; i--) {
+            const lesson = list[i];
+            if (lesson.time === time && (!subject || normSubject(lesson.subject) === normSubject(subject))) {
+              list.splice(i, 1);
+            }
+          }
+          return;
+        }
         const matching = list.filter(l => l.time === time && (
           !subject || normSubject(l.subject) === normSubject(subject)
         ));
@@ -909,7 +918,7 @@
         </div>
         <div class="settings-row">
           <span class="row-icon">${icon('book')}</span>
-          <span class="row-copy"><span class="row-title">Версия</span><span class="row-sub">PWA 2.2 · Android APK 2.2</span></span>
+          <span class="row-copy"><span class="row-title">Версия</span><span class="row-sub">PWA 2.2.2 · Android APK 2.2.2</span></span>
         </div>
         <div class="settings-row">
           <span class="row-icon">${icon('arrow-right')}</span>

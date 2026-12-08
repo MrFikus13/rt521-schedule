@@ -84,7 +84,8 @@
         "subject": { "type": "string" },
         "room": { "type": "string" },
         "teachers": { "$ref": "#/$defs/teachers" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "remove": { "type": "boolean" }
       }
     },
     "work": {

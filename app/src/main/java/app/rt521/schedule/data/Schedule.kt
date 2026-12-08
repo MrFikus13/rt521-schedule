@@ -174,7 +174,9 @@ fun dayLessons(
                                 normalizedSubject(lesson.subject) == normalizedSubject(change.subject)
                             )
                     }
-                    if (matching.isEmpty()) {
+                    if (change.remove) {
+                        matching.sortedDescending().forEach { index -> list.removeAt(index) }
+                    } else if (matching.isEmpty()) {
                         list += Lesson(
                             time = change.time,
                             subject = change.subject.ifBlank { "Пара" },

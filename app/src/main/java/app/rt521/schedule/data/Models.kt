@@ -55,6 +55,8 @@ data class ScheduleChange(
     val room: String = "",
     val teachers: List<String> = emptyList(),
     val note: String = "",
+    /** For cancel changes: remove the lesson completely instead of showing it struck through. */
+    val remove: Boolean = false,
 )
 
 data class ScheduleSnapshot(

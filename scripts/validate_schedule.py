@@ -85,6 +85,11 @@ def validate_change(item: object, field: str) -> None:
     kind = item.get("kind")
     if not isinstance(kind, str) or kind.lower() not in KINDS:
         fail(f"{field}.kind: ожидается replace, extra, cancel или note")
+    remove = item.get("remove")
+    if remove is not None and not isinstance(remove, bool):
+        fail(f"{field}.remove: должно быть true или false")
+    if remove and kind.lower() not in ("cancel", "cancelled", "отмена"):
+        fail(f"{field}.remove: допустим только для kind=cancel")
     validate_time(item.get("time"), f"{field}.time")
     for key in ("subject", "room", "note"):
         value = item.get(key)

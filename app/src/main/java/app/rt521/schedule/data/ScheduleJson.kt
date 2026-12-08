@@ -93,6 +93,7 @@ private data class RemoteChange(
     val room: String = "",
     val teachers: List<String> = emptyList(),
     val note: String = "",
+    val remove: Boolean = false,
 )
 
 @Serializable
@@ -158,6 +159,7 @@ object ScheduleJsonParser {
                 room = change.room,
                 teachers = change.teachers,
                 note = change.note,
+                remove = change.remove,
             )
         }
 

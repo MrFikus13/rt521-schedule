@@ -39,25 +39,22 @@ class ScheduleTest {
     }
 
     @Test
-    fun `new thursday lesson is present`() {
-        val lessons = dayLessons(snapshot, LocalDate.of(2026, 11, 26), WeekParity.ODD)
-        assertEquals(4, lessons.size)
-        assertEquals("09:55-11:35", lessons.first().time)
-        assertEquals("Цифровые микропроцессорные устройства", lessons.first().subject)
-        assertEquals("155", lessons.first().room)
-    }
-
-    @Test
-    fun `tsimpu teacher and attendance notes come from github data`() {
-        val tuesday = dayLessons(snapshot, LocalDate.of(2026, 12, 1), WeekParity.EVEN)
-        val cimpu = tuesday.first { it.subject == "Цифровые микропроцессорные устройства" }
-        assertEquals(listOf("Бродунов П.А."), cimpu.teachers)
-        assertEquals(ChangeKind.NOTE, cimpu.change)
-        assertTrue(cimpu.note.contains("только 1 группа"))
-
-        val thursday = dayLessons(snapshot, LocalDate.of(2026, 12, 3), WeekParity.EVEN)
-        val cimpuThursday = thursday.first { it.subject == "Цифровые микропроцессорные устройства" }
-        assertTrue(cimpuThursday.note.contains("все группы"))
+    fun `completed subjects are absent from the schedule`() {
+        val dates = listOf(
+            LocalDate.of(2026, 11, 26) to WeekParity.ODD,
+            LocalDate.of(2026, 11, 27) to WeekParity.ODD,
+            LocalDate.of(2026, 11, 28) to WeekParity.ODD,
+            LocalDate.of(2026, 12, 1) to WeekParity.EVEN,
+        )
+        dates.forEach { (date, parity) ->
+            val lessons = dayLessons(snapshot, date, parity)
+            assertFalse(lessons.any { it.subject == "Цифровые микропроцессорные устройства" })
+            assertFalse(lessons.any { it.subject == "Защита населения и территорий от чрезвычайных ситуаций" })
+        }
+        val thursday = dayLessons(snapshot, LocalDate.of(2026, 11, 26), WeekParity.ODD)
+        assertEquals(3, thursday.size)
+        assertEquals("12:15-13:55", thursday.first().time)
+        assertEquals("Основы построения систем и сетей телекоммуникаций", thursday.first().subject)
     }
 
     @Test
@@ -93,9 +90,9 @@ class ScheduleTest {
 
     @Test
     fun `tuesday and saturday parity split`() {
-        assertEquals(4, dayLessons(snapshot, LocalDate.of(2026, 11, 24), WeekParity.ODD).size)
-        assertEquals(3, dayLessons(snapshot, LocalDate.of(2026, 11, 24), WeekParity.EVEN).size)
-        assertEquals(3, dayLessons(snapshot, LocalDate.of(2026, 11, 28), WeekParity.ODD).size)
+        assertEquals(3, dayLessons(snapshot, LocalDate.of(2026, 11, 24), WeekParity.ODD).size)
+        assertEquals(2, dayLessons(snapshot, LocalDate.of(2026, 11, 24), WeekParity.EVEN).size)
+        assertEquals(2, dayLessons(snapshot, LocalDate.of(2026, 11, 28), WeekParity.ODD).size)
         assertEquals(2, dayLessons(snapshot, LocalDate.of(2026, 11, 28), WeekParity.EVEN).size)
     }
 
@@ -174,6 +171,24 @@ class ScheduleTest {
 
         assertTrue(futureWorksFor(works, LocalDate.of(2026, 12, 7), "Программирование", today).isEmpty())
         assertEquals(1, worksFor(works, LocalDate.of(2026, 12, 7), "Программирование", today).size)
+    }
+
+    @Test
+    fun `silent cancel removes the lesson completely`() {
+        val date = LocalDate.of(2026, 12, 10)
+        val custom = snapshot.copy(
+            changes = listOf(
+                ScheduleChange(
+                    date = date,
+                    kind = ChangeKind.CANCEL,
+                    time = "12:15-13:55",
+                    subject = "Основы построения систем и сетей телекоммуникаций",
+                    remove = true,
+                ),
+            ),
+        )
+        val lessons = dayLessons(custom, date, WeekParity.ODD)
+        assertFalse(lessons.any { it.subject.startsWith("Основы построения") })
     }
 
     @Test
