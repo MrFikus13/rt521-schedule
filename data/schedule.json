@@ -4,7 +4,7 @@
   "semester": 5,
   "academic_year": "2026/2027",
   "semester_start": "2026-09-28",
-  "updated_at": "2026-12-14T23:45:00+03:00",
+  "updated_at": "2026-12-14T23:55:00+03:00",
   "schedule": {
     "monday": [
       {
@@ -395,10 +395,10 @@
     },
     {
       "date": "2026-12-19",
-      "kind": "cancel",
+      "kind": "replace",
       "time": "09:55-11:35",
-      "subject": "Радиопередающие устройства",
-      "remove": true
+      "subject": "Форточка",
+      "note": "Перерыв между парами"
     },
     {
       "date": "2026-12-19",
@@ -413,17 +413,17 @@
     },
     {
       "date": "2026-12-21",
-      "kind": "cancel",
+      "kind": "replace",
       "time": "14:10-15:50",
-      "subject": "Программирование",
-      "remove": true
+      "subject": "Форточка",
+      "note": "Перерыв между парами"
     },
     {
       "date": "2026-12-21",
-      "kind": "cancel",
+      "kind": "replace",
       "time": "16:20-18:00",
-      "subject": "Программирование",
-      "remove": true
+      "subject": "Форточка",
+      "note": "Перерыв между парами"
     },
     {
       "date": "2026-12-22",
@@ -445,10 +445,10 @@
     },
     {
       "date": "2026-12-24",
-      "kind": "cancel",
+      "kind": "replace",
       "time": "14:10-15:50",
-      "subject": "Метрология и специальные измерения",
-      "remove": true
+      "subject": "Форточка",
+      "note": "Перерыв между парами"
     }
   ],
   "works": [
